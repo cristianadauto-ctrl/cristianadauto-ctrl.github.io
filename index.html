@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristian Adauto | En Construcción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff00aa;
+            --neon-cyan: #00ffff;
+            --dark-bg: #0b0213;
+            --terminal-bg: rgba(11, 2, 19, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #05010a 0%, #17042a 50%, #0b0213 100%);
+            color: #fff;
+            font-family: 'Space Mono', monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            z-index: -1;
+            animation: gridMove 10s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px); }
+        }
+
+        .floating-icons {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+       .floating-icons img,
+.floating-icons svg {
+    position: absolute;
+    filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.2));
+    animation: floatIcon var(--float-dur, 10s) ease-in-out infinite var(--float-delay, 0s),
+               iconCycle var(--cycle-dur, 6s) ease-in-out infinite var(--cycle-delay, 0s);
+}
+
+@keyframes iconCycle {
+    0%, 100% { opacity: 0; }
+    20%, 55% { opacity: var(--max-o, .2); }
+    75%      { opacity: 0; }
+}
+
+        @media (max-width: 900px) {
+            .floating-icons { display: none; }
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 40px rgba(0, 255, 255, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        h3 {
+            font-size: 1rem;
+            color: #a89fbc;
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+
+        .terminal {
+            background: var(--terminal-bg);
+            border: 1px solid var(--neon-cyan);
+            border-left: 4px solid var(--neon-pink);
+            padding: 20px;
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .terminal p {
+            color: #0f0;
+            text-shadow: 0 0 2px #0f0;
+            opacity: 0;
+            animation: lineIn 0.5s ease forwards;
+        }
+
+        .terminal p:nth-child(1) { animation-delay: 0.2s; }
+        .terminal p:nth-child(2) { animation-delay: 0.9s; }
+        .terminal p:nth-child(3) { animation-delay: 1.6s; }
+
+        @keyframes lineIn {
+            from { opacity: 0; transform: translateX(-6px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .terminal .keyword { color: var(--neon-cyan); }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 15px;
+            background-color: #0f0;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--dark-bg);
+            background: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--neon-cyan);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 25px var(--neon-cyan), inset 0 0 10px var(--neon-cyan);
+        }
+
+        .social-links {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--neon-pink);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid var(--neon-pink);
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--neon-pink);
+            color: #fff;
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.2rem; }
+            .terminal { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+
+<script>
+document.querySelectorAll('.floating-icons img, .floating-icons svg').forEach(el => {
+    const maxOpacity = getComputedStyle(el).opacity || '0.2';
+    el.style.setProperty('--max-o', maxOpacity);
+    el.style.setProperty('--cycle-dur', (4 + Math.random() * 6).toFixed(1) + 's');
+    el.style.setProperty('--cycle-delay', (Math.random() * 12).toFixed(1) + 's');
+});
+</script>
+
+<body>
+
+    <div class="floating-icons">
+
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" style="top:5%; left:6%; width:42px; opacity:.2; animation-duration:9s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" style="top:18%; left:4%; width:40px; opacity:.18; animation-duration:8s; animation-delay:.5s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" style="top:31%; left:9%; width:44px; opacity:.2; animation-duration:10s; animation-delay:1s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" style="top:44%; left:5%; width:44px; opacity:.18; animation-duration:11s; animation-delay:1.5s;">
+        <img src="https://cdn.simpleicons.org/cisco" alt="Cisco" style="top:57%; left:10%; width:38px; opacity:.16; animation-duration:12s; animation-delay:2s;">
+        <img src="https://cdn.simpleicons.org/toyota" alt="Toyota" style="top:70%; left:6%; width:40px; opacity:.18; animation-duration:9.5s; animation-delay:2.5s;">
+
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" style="top:6%; right:6%; width:40px; opacity:.18; animation-duration:10s; animation-delay:.3s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="top:19%; right:4%; width:46px; opacity:.2; animation-duration:9s; animation-delay:.8s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="SQL Server" style="top:32%; right:9%; width:42px; opacity:.18; animation-duration:13s; animation-delay:1.3s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" alt="Windows" style="top:45%; right:5%; width:36px; opacity:.18; animation-duration:10.5s; animation-delay:1.8s;">
+        <img src="https://cdn.simpleicons.org/dji/e5e5e5" alt="DJI" style="top:58%; right:10%; width:40px; opacity:.16; animation-duration:8.5s; animation-delay:2.3s;">
+        <img src="https://cdn.simpleicons.org/volkswagen/e5e5e5" alt="Volkswagen" style="top:71%; right:6%; width:40px; opacity:.18; animation-duration:12.5s; animation-delay:2.8s;">
+        <img src="https://cdn.simpleicons.org/leagueoflegends" alt="League of Legends" style="top:84%; right:9%; width:40px; opacity:.2; animation-duration:9.8s; animation-delay:3.3s;">
+
+        <img src="https://cdn.simpleicons.org/github/e5e5e5" alt="GitHub" style="top:3%; left:18%; width:34px; opacity:.18; animation-duration:9s; animation-delay:.2s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" alt="Android Studio" style="top:4%; left:31%; width:38px; opacity:.18; animation-duration:10s; animation-delay:.6s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-original.svg" alt="Photoshop" style="top:3%; left:44%; width:36px; opacity:.18; animation-duration:8.5s; animation-delay:1s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-original.svg" alt="Illustrator" style="top:4%; left:57%; width:36px; opacity:.18; animation-duration:11s; animation-delay:1.4s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-original.svg" alt="Visual Studio" style="top:3%; left:70%; width:38px; opacity:.18; animation-duration:9.5s; animation-delay:1.8s;">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" style="top:5%; left:82%; width:36px; opacity:.18; animation-duration:10.5s; animation-delay:2.2s;">
+
+        <img src="https://cdn.simpleicons.org/coreldraw/e5e5e5" alt="CorelDRAW" style="bottom:4%; left:18%; width:34px; opacity:.16; animation-duration:10s; animation-delay:.4s;">
+
+        <svg viewBox="0 0 100 100" style="bottom:3%; left:31%; width:40px; opacity:.18; animation-duration:9s; animation-delay:.9s; color:#f2c811;">
+            <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+                <line x1="25" y1="80" x2="25" y2="55"/>
+                <line x1="45" y1="80" x2="45" y2="35"/>
+                <line x1="65" y1="80" x2="65" y2="50"/>
+                <line x1="85" y1="80" x2="85" y2="20"/>
+            </g>
+        </svg>
+
+        <svg viewBox="0 0 100 100" style="bottom:5%; left:44%; width:38px; opacity:.18; animation-duration:11s; animation-delay:1.4s; color:#2ecc71;">
+            <g fill="none" stroke="currentColor" stroke-width="4">
+                <rect x="15" y="15" width="70" height="70" rx="6"/>
+                <line x1="15" y1="38" x2="85" y2="38"/>
+                <line x1="15" y1="61" x2="85" y2="61"/>
+                <line x1="38" y1="15" x2="38" y2="85"/>
+                <line x1="61" y1="15" x2="61" y2="85"/>
+            </g>
+        </svg>
+
+        <svg viewBox="0 0 100 100" style="bottom:3%; left:57%; width:38px; opacity:.18; animation-duration:8.5s; animation-delay:1.9s; color:#742774;">
+            <g fill="none" stroke="currentColor" stroke-width="5">
+                <rect x="15" y="15" width="30" height="30" rx="6"/>
+                <rect x="55" y="15" width="30" height="30" rx="6"/>
+                <rect x="15" y="55" width="30" height="30" rx="6"/>
+                <rect x="55" y="55" width="30" height="30" rx="6"/>
+            </g>
+        </svg>
+
+        <svg viewBox="0 0 100 100" style="bottom:4%; left:70%; width:40px; opacity:.18; animation-duration:10.5s; animation-delay:2.4s; color:#0066ff;">
+            <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                <path d="M25 50a25 25 0 1 1 8 18"/>
+                <polyline points="20 62 33 68 27 55"/>
+            </g>
+        </svg>
+
+        <svg viewBox="0 0 100 100" style="bottom:3%; left:80%; width:36px; opacity:.18; animation-duration:9.2s; animation-delay:2.9s; color:#e5e5e5;">
+            <line x1="20" y1="10" x2="20" y2="90" stroke="currentColor" stroke-width="4"/>
+            <g fill="currentColor">
+                <rect x="20" y="10" width="12" height="12"/>
+                <rect x="44" y="10" width="12" height="12"/>
+                <rect x="32" y="22" width="12" height="12"/>
+                <rect x="56" y="22" width="12" height="12"/>
+                <rect x="20" y="34" width="12" height="12"/>
+                <rect x="44" y="34" width="12" height="12"/>
+            </g>
+        </svg>
+
+        <svg viewBox="0 0 100 100" style="bottom:8%; left:4%; width:36px; opacity:.18; animation-duration:11.5s; animation-delay:3.4s; color:#1e6fd9;">
+            <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="4"/>
+            <polygon points="50,30 60,38 56,50 44,50 40,38" fill="currentColor" opacity=".85"/>
+            <g stroke="currentColor" stroke-width="3">
+                <line x1="50" y1="30" x2="50" y2="15"/>
+                <line x1="60" y1="38" x2="75" y2="30"/>
+                <line x1="56" y1="50" x2="65" y2="65"/>
+                <line x1="44" y1="50" x2="35" y2="65"/>
+                <line x1="40" y1="38" x2="25" y2="30"/>
+            </g>
+        </svg>
+
+        <svg viewBox="0 0 100 100" style="top:83%; left:12%; width:46px; opacity:.2; animation-duration:11.5s; animation-delay:3s; color:var(--neon-cyan);">
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                <line x1="30" y1="30" x2="15" y2="15"/>
+                <line x1="70" y1="30" x2="85" y2="15"/>
+                <line x1="30" y1="70" x2="15" y2="85"/>
+                <line x1="70" y1="70" x2="85" y2="85"/>
+                <circle cx="15" cy="15" r="9"/>
+                <circle cx="85" cy="15" r="9"/>
+                <circle cx="15" cy="85" r="9"/>
+                <circle cx="85" cy="85" r="9"/>
+                <rect x="38" y="38" width="24" height="24" rx="4"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="container">
+        <h1>coming soon</h1>
+
+        <h2>CRISTIAN PEDRO ADAUTO TORPOCO</h2>
+        <h3>Arquitectura de Plataformas STI & Ingeniería de Sistemas</h3>
+
+        <div class="terminal">
+            <p>> Inicializando <span class="keyword">deploy</span> del portafolio...</p>
+            <p>> estado: <span class="keyword">EN CONSTRUCCIÓN</span><span class="cursor"></span></p>
+        </div>
+
+        <div class="social-links">
+            <a href="https://github.com/cristianadauto-ctrl" target="_blank">GITHUB</a>
+            <a href="https://www.facebook.com/cristian.adauto" target="_blank">FACEBOOK</a>
+            <a href="https://www.instagram.com/cristian.adau/" target="_blank">INSTAGRAM</a>
+            <a href="https://wa.me/51987666107" target="_blank">WHATSAPP</a>
+        </div>
+    </div>
+
+</body>
+</html>
