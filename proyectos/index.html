@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Software, redes y drones desde el Valle del Mantaro. Proyectos y trayectoria de Cristian Adauto, técnico en TI y estudiante de Ingeniería de Sistemas." />
+    <meta name="theme-color" content="#edf1ef" />
+    <meta property="og:title" content="Cristian Adauto" />
+    <meta property="og:description" content="Software, redes y drones desde el Valle del Mantaro." />
+    <meta property="og:url" content="https://adauto.tech/" />
+    <link rel="canonical" href="https://adauto.tech/proyectos/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:image" content="https://adauto.tech/portada.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Cristian Adauto, software desde el Valle del Mantaro</title>
+    <script>
+      // Tema antes de pintar, para que no parpadee: de noche en Perú (UTC-5) se ve oscuro
+      try {
+        var h = parseFloat(localStorage.getItem('hora-valle'))
+        if (!(h >= 0)) h = (Date.now() / 36e5 + 19) % 24
+        document.documentElement.dataset.tema = h < 5.4 || h > 18.4 ? 'noche' : 'dia'
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BE7ps6U7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CiwJsVkM.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const redirect = sessionStorage.redirect
+      delete sessionStorage.redirect
+      if (redirect && redirect !== '/') {
+        history.replaceState(null, null, redirect)
+      }
+    </script>
+  </body>
+</html>
