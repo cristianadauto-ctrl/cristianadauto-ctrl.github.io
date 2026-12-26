@@ -1,0 +1,4 @@
+Modelo 3D: "[FREE] Volkswagen Beetle 1957", de Velrifea (https://sketchfab.com/Velrifea)
+Fuente: https://sketchfab.com/3d-models/free-volkswagen-beetle-1957-dad1bf64ba9a489ab8bdb0897c79d9fa
+Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Cambios: convertido a un formato más liviano, con ruedas que giran, pintura y número variables.

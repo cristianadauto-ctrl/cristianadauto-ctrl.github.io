@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EcoSalud · demo</title><link rel="stylesheet" href="app.css"><style>:root{--p:#2E7D32;--p2:#388E3C;--pbg:#E8F5E9}</style></head>
+<body><div id="app"><div id="pantalla" style="display:contents"></div><div id="aviso" role="status"></div></div>
+<script src="base.js"></script><script>
+/* Réplica web de EcoSalud Apps: registro de pesaje y flujo AprobacionRecojoEcoSalud, según el documento original. */
+const LIMITE = 50, AREAS = ['Emergencia', 'Laboratorio', 'Cirugía', 'Hospitalización'], TIPOS = ['Biocontaminado', 'Especial', 'Común']
+const recojos = [
+  { id: 3, area: 'Cirugía', tipo: 'Biocontaminado', kg: 18.4, f: dia(0), est: 'Pendiente', com: '' },
+  { id: 2, area: 'Laboratorio', tipo: 'Especial', kg: 6.2, f: dia(-1), est: 'Aprobado', com: 'Conforme' },
+  { id: 1, area: 'Hospitalización', tipo: 'Común', kg: 57, f: dia(-2), est: 'Rechazado', com: 'Volver a pesar: supera el límite' },
+]
+const mensajes = []
+const E = { p: 'login', rol: '', r: null }
+const COL = { Pendiente: 'ama', Aprobado: 'ver', Rechazado: 'roj' }
+const et = (e) => `<span class="e ${COL[e]}">${e}</span>`
+const adm = () => E.rol === 'Administrador', pend = () => recojos.filter((r) => r.est === 'Pendiente')
+const cab = (t, s, v) => `<header>${v ? `<button class="redondo" data-a="ir:${v}" aria-label="Volver">←</button>` : ''}<div><h1>${t}</h1><p>${s}</p></div>${v ? '' : '<button class="redondo txt fin" data-a="ir:login">Cambiar rol</button>'}</header>`
+const pie = () => `<nav aria-label="Pantallas">${(adm() ? [['inicio', 'Inicio'], ['correo', `Aprobar (${pend().length})`], ['mensajes', 'Avisos']] : [['inicio', 'Inicio'], ['form', 'Registrar'], ['mensajes', 'Avisos']]).map(([p, t]) => `<button data-a="ir:${p}" ${E.p === p ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>`
+const kg = (n) => n.toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' kg'
+const k = (n, t, c) => `<div class="kpi"><b style="color:var(--${c})">${n}</b><span>${t}</span></div>`
+const pantallas = {
+  login: () => `<div class="entrada"><h1>EcoSalud Apps</h1><p>Control de recojo de residuos. Elige con qué rol entrar; los datos son de demostración.</p><button class="b" data-a="entrar:Operario">Entrar como Operario</button><button class="b" data-a="entrar:Administrador">Entrar como Administrador</button></div>`,
+  inicio: () => cab(adm() ? 'Panel del administrador' : 'Panel del operario', 'Historial de recojos') + `<main><div class="kpis">${k(pend().length, 'Pendientes', 'ama')}${k(recojos.filter((r) => r.est === 'Aprobado').length, 'Aprobados', 'ver')}${k(kg(recojos.reduce((s, r) => s + r.kg, 0)).replace(' kg', ''), 'kg pesados', 'p')}</div>${adm() ? '' : '<button class="b" data-a="ir:form">Registrar pesaje</button>'}${recojos.map((r) => `<div class="fila"><div><b>${r.area} · ${kg(r.kg)}</b><small>${r.tipo} · ${corta(r.f)}${r.com ? '<br>' + esc(r.com) : ''}</small></div>${et(r.est)}</div>`).join('')}</main>` + pie(),
+  form: () => cab('Registrar pesaje', 'Todos los campos son obligatorios') + `<main><form data-f="guardar" style="display:contents"><label>Área<select name="area" data-i="valida"><option value="">Elige un área</option>${AREAS.map((a) => `<option>${a}</option>`).join('')}</select></label><label>Tipo de residuo<select name="tipo" data-i="valida"><option value="">Elige un tipo</option>${TIPOS.map((a) => `<option>${a}</option>`).join('')}</select></label><label>Peso (kg)<input name="kg" type="number" inputmode="decimal" min="0.1" max="999" step="0.1" data-i="valida"></label><p class="nota nar" id="limite" hidden>Más de ${LIMITE} kg: también se alerta al supervisor.</p><button class="b" id="ok" disabled>Guardar pesaje</button></form></main>` + pie(),
+  correo: () => cab('Aprobaciones', 'La tarjeta que llega al correo') + `<main>${pend().map((r) => `<form class="fila col" data-f="decidir"><input type="hidden" name="id" value="${r.id}"><div class="arr"><div><b>Recojo n.º ${r.id}: ${kg(r.kg)}</b><small>${r.area} · ${r.tipo} · ${corta(r.f)}</small></div>${et(r.est)}</div><label>Comentario<input name="com" maxlength="80" placeholder="Opcional al aprobar" id="c${r.id}"></label><div class="dos"><button type="button" class="b v c" data-quieto data-a="decide:${r.id},Aprobado">Aprobar</button><button type="button" class="b r c" data-quieto data-a="decide:${r.id},Rechazado">Rechazar</button></div></form>`).join('') || '<p class="t">No queda nada por aprobar. Entra como Operario y registra un pesaje.</p>'}</main>` + pie(),
+  mensajes: () => cab('Avisos', 'Correos y mensajes que genera el flujo') + `<main>${mensajes.map((m) => `<div class="t"><b>${m.a}</b><br>${esc(m.t)}</div>`).join('') || '<p class="t">Aún no hay avisos. Aparecen al registrar o aprobar un pesaje.</p>'}</main>` + pie(),
+}
+const valido = () => { const f = $('form'), d = new FormData(f); return d.get('area') && d.get('tipo') && Number(d.get('kg')) > 0 && f.checkValidity() }
+const acciones = {
+  entrar: (r) => { E.rol = r; E.p = 'inicio' }, ir: (p) => { E.p = p },
+  valida: () => { $('#ok').disabled = !valido(); $('#limite').hidden = !(Number(new FormData($('form')).get('kg')) > LIMITE) },
+  guardar: (f) => {
+    if (!valido()) return
+    const r = { id: Math.max(...recojos.map((x) => x.id)) + 1, area: f.get('area'), tipo: f.get('tipo'), kg: Number(f.get('kg')), f: dia(0), est: 'Pendiente', com: '' }
+    recojos.unshift(r); if (r.kg > LIMITE) mensajes.unshift({ a: 'Al supervisor ambiental', t: `Alerta: ${kg(r.kg)} de ${r.tipo.toLowerCase()} en ${r.area}.` })
+    E.p = 'inicio'; avisar('Pesaje guardado. Se envió la tarjeta de aprobación.'); contar({ paso: 4 })
+  },
+  decide: (x) => {
+    const [id, est] = x.split(','), r = recojos.find((q) => q.id == id), com = $('#c' + id).value.trim()
+    if (est === 'Rechazado' && !com) { avisar('Escribe el motivo del rechazo.'); $('#c' + id).focus(); return }
+    r.est = est; r.com = com || 'Conforme'
+    mensajes.unshift(est === 'Aprobado' ? { a: 'Al operario logístico', t: `Aprobado: ${r.area}, ${r.tipo.toLowerCase()}, ${kg(r.kg)}. Puedes recoger.` } : { a: 'Al equipo de recojo', t: `Rechazado en ${r.area}: ${com}` })
+    E.p = 'mensajes'; avisar(est === 'Aprobado' ? 'Recojo aprobado.' : 'Recojo rechazado.'); contar({ paso: 7 })
+  },
+}
+// Dentro del portafolio se abre ya con contenido; por separado, en el ingreso
+if (parent !== window) Object.assign(E, { rol: 'Operario', p: 'inicio' })
+montar(pantallas, acciones, E)
+</script></body></html>

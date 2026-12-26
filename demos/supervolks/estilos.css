@@ -1,0 +1,141 @@
+@font-face { font-family: Jost; src: url(fuentes/jost.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+@property --pintura { syntax: '<color>'; inherits: true; initial-value: #29bdd0; }
+
+:root {
+  --pintura: #29bdd0;
+  --sobre: #15130f;
+  --tinta: #15130f;
+  --gris: #57534c;
+  --lado: clamp(20px, 5vw, 88px);
+  transition: --pintura .5s;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 1.125rem/1.55 Jost, Futura, 'Century Gothic', sans-serif; color: var(--tinta); background: #fff; }
+img, svg { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+h1, h2, h3 { line-height: 1; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+h2 { font-size: clamp(2.8rem, 7vw, 6rem); }
+h3 { font-size: 1.6rem; letter-spacing: -.015em; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+section { scroll-margin-top: 20px; }
+
+.saltar { position: absolute; left: -999px; z-index: 5; padding: 12px 18px; background: #fff; }
+.saltar:focus { left: 12px; top: 12px; }
+
+.barra { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--lado); color: var(--sobre); }
+.marca img { border-radius: 50%; }
+.barra nav { display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 2.6vw, 36px); justify-content: flex-end; }
+.barra nav a { padding: 10px 0; font-weight: 500; text-decoration-color: transparent; }
+.barra nav a:hover { text-decoration-color: currentColor; }
+
+/* ── Portada ── */
+.portada { position: relative; min-height: max(100svh, 600px); overflow: hidden; display: grid; grid-template-rows: 1fr auto; background: var(--pintura); color: var(--sobre); }
+.portada-texto { position: relative; z-index: 2; padding: clamp(96px, 13vh, 150px) var(--lado) 0; }
+h1 { font-size: clamp(3rem, min(8.4vw, 13.4vh), 8.6rem); max-width: 11ch; letter-spacing: -.045em; line-height: .92; }
+.portada-texto p { margin-top: 22px; font-size: 1.3rem; }
+.cerros { position: absolute; left: 0; bottom: clamp(120px, 17vh, 170px); width: 100%; height: 36%; }
+.lejos { fill: color-mix(in oklab, var(--pintura) 88%, #fff); }
+.cerca { fill: color-mix(in oklab, var(--pintura) 86%, #000); }
+.pista { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding: 0 var(--lado); margin-top: -24vh; }
+.pista::before { content: ''; position: absolute; inset: auto 0 -200px; height: 284px; background: color-mix(in oklab, var(--pintura) 30%, #141414); }
+.pista::after { content: ''; position: absolute; left: 0; right: 0; bottom: -46px; height: 6px; background: repeating-linear-gradient(90deg, #fff 0 90px, transparent 90px 170px); opacity: .7; }
+.vocho { position: relative; z-index: 1; width: min(820px, 58vw, 84vh); will-change: transform; }
+.vocho3d { position: relative; z-index: 1; width: min(900px, 62vw, 92vh); aspect-ratio: 800 / 430; margin-bottom: -30px; cursor: grab; touch-action: pan-y; }
+.vocho3d:active { cursor: grabbing; }
+:root:not([data-portada='3d']) .vocho3d, :root:not([data-portada='dibujo']) .vocho { display: none; }
+:root:not([data-portada]) .pista { min-height: min(450px, 31vw, 46vh); }
+.vocho .pintura { fill: color-mix(in oklab, var(--pintura) 92%, #000); }
+.vocho .linea { fill: none; stroke: color-mix(in oklab, var(--pintura) 50%, #000); }
+.vocho text { font: 800 42px/1 Jost, sans-serif; letter-spacing: -1.5px; fill: #15130f; }
+.sombra-suelo { fill: #000; opacity: .45; }
+
+.numeros { position: relative; z-index: 2; padding: 64px var(--lado) 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #fff; }
+.numeros p { margin-right: 12px; font-weight: 500; }
+.numeros input { position: absolute; opacity: 0; }
+.numeros span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #fff; color: #15130f; font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em; cursor: pointer; transition: box-shadow .2s, transform .2s; }
+.numeros span:hover { transform: translateY(-3px); }
+.numeros :checked + span { box-shadow: 0 0 0 4px #141414, 0 0 0 8px #fff; }
+.numeros label { margin: 0 4px; }
+.numeros :focus-visible + span { outline: 3px solid #ffd84d; outline-offset: 10px; }
+
+/* ── El club ── */
+.club { padding: clamp(80px, 11vw, 160px) 0 0; display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(32px, 6vw, 100px); }
+.club h2 { padding-left: var(--lado); }
+.club p { padding-right: var(--lado); font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.42; max-width: 34em; }
+.club img { grid-column: 1 / -1; margin-top: clamp(28px, 5vw, 72px); width: 100%; height: clamp(260px, 36vw, 640px); object-fit: cover; }
+
+/* ── Garaje ── */
+.garaje { padding: clamp(80px, 11vw, 160px) var(--lado); }
+.guia { margin-top: 20px; font-size: 1.2rem; color: var(--gris); max-width: 36em; }
+#autos { margin-top: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(36px, 5vw, 72px) clamp(16px, 2.4vw, 36px); align-items: end; }
+#autos li:nth-child(4n + 3) { order: 4; }
+.foto { display: block; width: 100%; border: 0; padding: 0; background: var(--color); cursor: zoom-in; overflow: hidden; }
+.foto img { width: 100%; height: clamp(260px, 38vw, 620px); object-fit: cover; object-position: 50% 62%; transition: transform .5s; }
+.foto:hover img { transform: scale(1.03); }
+.foto:focus-visible { outline-color: var(--tinta); }
+#autos p { display: flex; align-items: baseline; gap: 14px; padding-top: 14px; border-top: 10px solid var(--color); }
+#autos b { font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: .9; font-weight: 800; letter-spacing: -.05em; }
+#autos span { font-size: 1.2rem; }
+
+/* ── Rutas ── */
+.rutas { padding: clamp(72px, 9vw, 130px) var(--lado); background: var(--pintura); color: var(--sobre); }
+#lista-rutas { margin-top: clamp(28px, 4vw, 56px); }
+#lista-rutas li { display: grid; grid-template-columns: minmax(150px, 3fr) 6fr auto; gap: 12px clamp(20px, 4vw, 64px); align-items: center; padding: 26px 0; border-top: 2px solid currentColor; }
+#lista-rutas time { display: flex; align-items: baseline; gap: 12px; }
+#lista-rutas time b { font-size: clamp(3.4rem, 7vw, 6rem); line-height: .9; font-weight: 800; letter-spacing: -.05em; }
+#lista-rutas h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+#lista-rutas h3 + p { margin-top: 8px; }
+.cuando { font-weight: 600; }
+#aviso-rutas:not(:empty) { padding-top: 26px; border-top: 2px solid currentColor; font-size: 1.2rem; }
+
+/* ── Contacto ── */
+.contacto { padding: clamp(80px, 11vw, 160px) var(--lado); display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 7vw, 120px); }
+.contacto h2 + p { margin: 22px 0 28px; font-size: 1.3rem; max-width: 24em; }
+.boton { display: inline-block; padding: 14px 26px; border: 0; border-radius: 999px; background: var(--tinta); color: #fff; font: 600 1.1rem/1.3 Jost, sans-serif; text-decoration: none; cursor: pointer; }
+.boton:hover { background: #3a362f; }
+.boton:focus-visible { outline-color: var(--tinta); }
+form { display: grid; }
+form label { margin-top: 20px; font-weight: 600; }
+form input, form textarea { width: 100%; margin-top: 6px; padding: 12px 0; border: 0; border-bottom: 2px solid var(--tinta); border-radius: 0; background: none; font: inherit; color: inherit; resize: vertical; }
+form :is(input, textarea):focus-visible { outline: 0; border-bottom-width: 4px; padding-bottom: 10px; }
+form [aria-invalid] { border-color: #b3150f; }
+.error { color: #b3150f; font-weight: 500; }
+.error:not(:empty) { margin-top: 6px; }
+form .boton { justify-self: start; margin-top: 28px; }
+#estado { min-height: 1.6em; margin-top: 14px; font-weight: 500; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding: 28px var(--lado); background: #141414; color: #fff; }
+
+/* ── Visor ── */
+dialog { margin: auto; padding: 0; border: 0; background: none; color: #fff; max-width: 96vw; }
+dialog::backdrop { background: rgb(12 12 12 / .93); }
+dialog img { width: auto; max-width: 92vw; max-height: 76vh; margin: auto; }
+dialog p { padding: 14px 0; text-align: center; font-size: 1.2rem; }
+dialog div { display: flex; justify-content: center; gap: 10px; }
+dialog button { min-height: 46px; padding: 0 20px; border: 2px solid #fff; border-radius: 999px; background: none; color: #fff; font: 600 1rem Jost, sans-serif; cursor: pointer; }
+dialog button:hover { background: #fff; color: #141414; }
+
+@media (max-width: 800px) {
+  .barra { gap: 12px; }
+  .barra nav { gap: 0 14px; font-size: 1rem; }
+  .marca img { width: 52px; height: 52px; }
+  .cerros { height: 30%; bottom: 200px; }
+  .pista { padding: 0; justify-content: center; margin-top: 0; }
+  .pista::before { height: 262px; }
+  .vocho { width: 100vw; }
+  .vocho3d { width: 100vw; aspect-ratio: 800 / 470; margin-bottom: -10px; }
+  :root:not([data-portada]) .pista { min-height: 57vw; }
+  .club { grid-template-columns: 1fr; }
+  .club p { padding: 0 var(--lado); }
+  #autos, .contacto { grid-template-columns: 1fr; }
+  #autos li:nth-child(4n + 3) { order: 0; }
+  .foto img { height: 78vw; }
+  #lista-rutas li { grid-template-columns: 1fr; }
+  .numeros p { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, :root { transition: none !important; scroll-behavior: auto !important; }
+}
