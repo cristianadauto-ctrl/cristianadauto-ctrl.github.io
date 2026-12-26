@@ -1,0 +1,6 @@
+export const EMAIL = 'adautotorpococristian@gmail.com'
+export const WHATSAPP = '51987666107'
+export const WHATSAPP_VISIBLE = '+51 987 666 107'
+export const GITHUB = 'https://github.com/cristianadauto-ctrl'
+export const LINKEDIN = 'https://www.linkedin.com/in/cristian-adauto-b9871a3a3/'
+export const FIVERR = 'https://www.fiverr.com/cristian_adauto/fix-bugs-in-your-website-using-html-css-javascript-and-claude-code'

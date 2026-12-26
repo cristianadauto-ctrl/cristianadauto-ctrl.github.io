@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es" data-auto="300">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Club de Volkswagen Escarabajo de Huancayo y Concepción: sus autos, sus rutas y cómo contactarlo.">
+  <meta name="theme-color" content="#29bdd0">
+  <title>Super Volks, club de escarabajos de Huancayo y Concepción</title>
+  <link rel="icon" href="fotos/logo.webp">
+  <link rel="preload" href="fuentes/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="saltar" href="#club">Ir al contenido</a>
+
+  <header class="barra">
+    <a class="marca" href="#inicio"><img src="fotos/logo.webp" alt="Super Volks" width="64" height="64"></a>
+    <nav aria-label="Secciones">
+      <a href="#club">El club</a>
+      <a href="#garaje">Garaje</a>
+      <a href="#rutas">Rutas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada" id="inicio">
+      <div class="portada-texto">
+        <h1>Vochos de Huancayo y Concepción</h1>
+        <p>Pasión por los vochos, tradición que rueda.</p>
+      </div>
+
+      <svg class="cerros" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="lejos" d="M0 300V168l90-52 74 40 122-104 96 70 88-44 132 96 110-70 118 58 142-122 108 84 96-38 128 92 104-66 192 92v98z"/>
+        <path class="cerca" d="M0 300v-78l150-46 132 52 170-74 168 82 190-54 176 62 170-86 150 68 294-60v134z"/>
+      </svg>
+
+      <div class="pista">
+        <canvas class="vocho3d" tabindex="0" role="img" aria-label="Volkswagen Escarabajo en 3D con el número y el color del auto elegido. Las flechas lo giran."></canvas>
+        <svg class="vocho" viewBox="0 0 800 345" role="img" aria-labelledby="vocho-titulo">
+          <title id="vocho-titulo">Dibujo de un Volkswagen Escarabajo visto de costado</title>
+          <defs>
+            <linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".32" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
+            </linearGradient>
+            <linearGradient id="cromo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c3cad0"/><stop offset=".55" stop-color="#6d767d"/><stop offset="1" stop-color="#dfe4e8"/>
+            </linearGradient>
+            <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5c6d75"/><stop offset=".5" stop-color="#26323a"/><stop offset="1" stop-color="#141c21"/>
+            </linearGradient>
+            <g id="rueda">
+              <circle r="58" fill="#17181a"/><circle r="50" fill="none" stroke="#2c2e31" stroke-width="3"/>
+              <circle r="37" fill="#25282b"/>
+              <g class="giro">
+                <circle r="37" fill="none" stroke="url(#cromo)" stroke-width="6"/>
+                <g fill="#eceff1">
+                  <path id="rayo" d="M-6 -8L-7 -35H7L6 -8z"/>
+                  <use href="#rayo" transform="rotate(45)"/><use href="#rayo" transform="rotate(90)"/><use href="#rayo" transform="rotate(135)"/>
+                  <use href="#rayo" transform="rotate(180)"/><use href="#rayo" transform="rotate(225)"/><use href="#rayo" transform="rotate(270)"/><use href="#rayo" transform="rotate(315)"/>
+                </g>
+                <circle r="12" fill="url(#cromo)"/><circle r="3" cx="0" cy="-6" fill="#59616a"/>
+              </g>
+            </g>
+          </defs>
+
+          <ellipse class="sombra-suelo" cx="395" cy="333" rx="350" ry="9"/>
+          <path d="M150 230h500l30 70H120z" fill="#101113"/>
+
+          <!-- Carrocería -->
+          <path id="cuerpo" class="pintura" d="M112 246C104 214 122 182 160 164 200 146 246 138 288 134L340 80C352 66 372 60 412 58 486 55 548 74 598 112 652 152 690 200 706 262L700 286H236L190 232z"/>
+          <use href="#cuerpo" style="fill:url(#brillo)"/>
+          <path d="M136 184C190 152 250 146 292 143 420 140 560 142 640 158" class="linea" stroke-width="3"/>
+          <path d="M136 181C190 149 250 143 292 140 420 137 560 139 640 155" fill="none" stroke="url(#cromo)" stroke-width="3"/>
+
+          <!-- Ventanas -->
+          <path d="M310 134L352 87C360 78 374 74 394 73L452 71V134z" fill="url(#vidrio)" stroke="url(#cromo)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M468 71C512 73 548 86 580 112 588 119 592 126 590 134H468z" fill="url(#vidrio)" stroke="url(#cromo)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M344 130L384 76h16L360 130zM374 130L412 75h5L380 130z" fill="#fff" opacity=".16"/>
+          <path d="M344 134V96" stroke="#c3cad0" stroke-width="3"/>
+
+          <!-- Puerta, manija y número -->
+          <path d="M303 142C296 190 298 240 306 284M460 66V284" class="linea" stroke-width="2.5"/>
+          <rect x="424" y="158" width="28" height="7" rx="3.5" fill="url(#cromo)"/>
+          <circle cx="381" cy="214" r="46" fill="#fff"/>
+          <text id="numero" x="380" y="229" text-anchor="middle">300</text>
+          <path d="M652 176c12 14 22 30 30 48M640 180c12 14 22 30 30 48" class="linea" stroke-width="3"/>
+
+          <!-- Guardafangos -->
+          <path id="gf-del" class="pintura" d="M68 268C60 226 84 184 132 172 184 160 224 182 238 222 246 248 254 270 276 284H244C238 246 210 214 175 214 140 214 112 240 106 276L78 280z"/>
+          <use href="#gf-del" style="fill:url(#brillo)"/>
+          <path id="gf-tra" class="pintura" d="M512 284C530 270 534 246 544 222 560 186 600 170 640 178 694 190 726 230 728 274L716 284 676 278C670 240 642 214 607 214 572 214 544 246 540 284z"/>
+          <use href="#gf-tra" style="fill:url(#brillo)"/>
+          <path d="M238 222C246 248 254 270 276 284M512 284C530 270 534 246 544 222" class="linea" stroke-width="2"/>
+
+          <rect x="238" y="282" width="306" height="13" rx="4" fill="#1a1c1e"/><rect x="238" y="282" width="306" height="3" fill="url(#cromo)"/>
+
+          <!-- Faro, direccional, luz trasera y parachoques -->
+          <ellipse cx="93" cy="212" rx="15" ry="27" transform="rotate(14 93 212)" fill="url(#cromo)"/>
+          <ellipse cx="89" cy="213" rx="9" ry="21" transform="rotate(14 89 213)" fill="#fff6cf"/>
+          <ellipse cx="146" cy="169" rx="15" ry="6" transform="rotate(-12 146 169)" fill="#f59a1b"/>
+          <ellipse cx="712" cy="226" rx="9" ry="20" transform="rotate(-20 712 226)" fill="#c3161c" stroke="url(#cromo)" stroke-width="3"/>
+          <path d="M44 252h16v26H44zM738 252h16v26h-16z" fill="url(#cromo)"/>
+          <rect x="34" y="258" width="58" height="14" rx="7" fill="url(#cromo)"/><rect x="706" y="258" width="58" height="14" rx="7" fill="url(#cromo)"/>
+          <path d="M716 296h38" stroke="url(#cromo)" stroke-width="8" stroke-linecap="round"/>
+
+          <use href="#rueda" x="175" y="275"/><use href="#rueda" x="607" y="275"/>
+        </svg>
+      </div>
+
+      <div class="numeros" role="radiogroup" aria-labelledby="elige">
+        <p id="elige">Elige un vocho y arrástralo para girarlo</p>
+        <label><input type="radio" name="auto" value="026"><span>026</span></label>
+        <label><input type="radio" name="auto" value="777"><span>777</span></label>
+        <label><input type="radio" name="auto" value="44"><span>44</span></label>
+        <label><input type="radio" name="auto" value="300" checked><span>300</span></label>
+      </div>
+    </section>
+
+    <section class="club" id="club">
+      <h2>El club</h2>
+      <p>Somos un grupo de entusiastas de los Volkswagen Escarabajo, unidos por la pasión a estos clásicos que marcaron historia. Nuestro club promueve la amistad, los encuentros automovilísticos y la conservación de los vochos en la región centro.</p>
+      <img src="fotos/caravana.webp" alt="Escarabajos del club estacionados en fila al borde de una carretera, con cerros verdes detrás." width="1920" height="700" loading="lazy">
+    </section>
+
+    <section class="garaje" id="garaje">
+      <h2>Garaje</h2>
+      <p class="guia">Los colores de esta página salen de estos cuatro autos. Toca una foto para verla en grande.</p>
+      <ul id="autos"></ul>
+    </section>
+
+    <section class="rutas" id="rutas">
+      <h2>Rutas</h2>
+      <ol id="lista-rutas"></ol>
+      <p id="aviso-rutas"></p>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <div>
+        <h2>Contacto</h2>
+        <p>Escríbele al club o síguelo en Facebook.</p>
+        <a class="boton" href="https://web.facebook.com/supervolkshuancayo" target="_blank" rel="noreferrer">Ver el Facebook del club</a>
+      </div>
+      <form id="formulario" novalidate>
+        <h3>Escríbenos</h3>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" autocomplete="name" required>
+        <p class="error" id="e-nombre"></p>
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required>
+        <p class="error" id="e-correo"></p>
+        <label for="celular">Celular</label>
+        <input id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="9[0-9]{8}" required>
+        <p class="error" id="e-celular"></p>
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+        <p class="error" id="e-mensaje"></p>
+        <button class="boton" type="submit">Enviar mensaje</button>
+        <p id="estado" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Super Volks Huancayo – Concepción</p>
+    <p>Página de Cristian Adauto. Placas, nombres y rostros están tapados.</p>
+    <p>Modelo 3D: <a href="https://sketchfab.com/3d-models/free-volkswagen-beetle-1957-dad1bf64ba9a489ab8bdb0897c79d9fa" target="_blank" rel="noreferrer">Volkswagen Beetle 1957</a> de Velrifea, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noreferrer">CC BY 4.0</a>, adaptado.</p>
+  </footer>
+
+  <dialog id="visor" aria-label="Foto del auto">
+    <img alt="">
+    <p></p>
+    <div>
+      <button type="button" data-ir="-1">Anterior</button>
+      <button type="button" data-ir="1">Siguiente</button>
+      <button type="button" data-cerrar>Cerrar</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Préstamos TI · demo</title><link rel="stylesheet" href="app.css"></head>
+<body><div id="app"><div id="pantalla" style="display:contents"></div><div id="aviso" role="status"></div></div>
+<script src="base.js"></script><script>
+/* Réplica web de la app de Power Apps: mismas 9 pantallas, estados, colores y reglas de la guía original. */
+const MULTA = 5, PLAZO = 3
+const equipos = [
+  { id: 1, cod: 'TI-001', n: 'Laptop Dell XPS 13', cat: 'Laptop', est: 'Disponible' },
+  { id: 2, cod: 'TI-002', n: 'Proyector Epson X49', cat: 'Proyector', est: 'Prestado' },
+  { id: 3, cod: 'TI-003', n: 'iPad Air 5ta Gen', cat: 'Tablet', est: 'Prestado' },
+  { id: 4, cod: 'TI-004', n: 'Mouse Logitech MX', cat: 'Periférico', est: 'Mantenimiento' },
+  { id: 5, cod: 'TI-005', n: 'Teclado Mecánico K95', cat: 'Periférico', est: 'Disponible' },
+]
+const prestamos = [
+  { id: 1, u: 'Carlos Mendoza', eq: 'Proyector Epson X49', eqId: 2, motivo: 'Exposición de curso', s: dia(0), d: dia(3), est: 'Pendiente' },
+  { id: 2, u: 'Ana Paredes', eq: 'iPad Air 5ta Gen', eqId: 3, motivo: 'Encuesta de campo', s: dia(-7), d: dia(-4), est: 'Aprobado' },
+  { id: 3, u: 'Carlos Mendoza', eq: 'Laptop Dell XPS 13', eqId: 1, motivo: 'Taller', s: dia(-20), d: dia(-17), est: 'Rechazado' },
+]
+const E = { p: 'login', rol: '', yo: '', cat: 'Todas', filtro: 'Todos', q: '', eq: null, pr: null }
+const COL = { Disponible: 'ver', Prestado: 'roj', Mantenimiento: 'nar', Pendiente: 'ama', Aprobado: 'ver', Rechazado: 'roj', Devuelto: 'gri' }
+const et = (e) => `<span class="e ${COL[e]}">${e}</span>`
+const atraso = (p) => p.est === 'Aprobado' ? Math.max(0, difDias(p.d, dia(0))) : 0
+const admin = () => E.rol === 'Administrador TI'
+const cab = (t, s, volver) => `<header>${volver ? `<button class="redondo" data-a="ir:${volver}" aria-label="Volver">←</button>` : ''}<div><h1>${t}</h1><p>${s}</p></div>${volver ? '' : '<button class="redondo txt fin" data-a="salir">Cambiar rol</button>'}</header>`
+const pie = () => `<nav aria-label="Pantallas">${(admin() ? [['inicio', 'Inicio'], ['solicitudes', 'Solicitudes'], ['inventario', 'Inventario']] : [['inicio', 'Inicio'], ['catalogo', 'Catálogo'], ['mis', 'Préstamos']]).map(([p, t]) => `<button data-a="ir:${p}" ${E.p === p ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>`
+const chips = (l, act, a) => `<div class="chips" role="group" aria-label="Filtrar">${l.map((x) => `<button data-a="${a}:${x}" aria-pressed="${x === act}">${x}</button>`).join('')}</div>`
+const k = (n, t, c) => `<div class="kpi"><b style="color:var(--${c})">${n}</b><span>${t}</span></div>`
+const buscar = (x) => (x.n + x.cod).toLowerCase().includes(E.q.toLowerCase())
+const mios = () => prestamos.filter((p) => p.u === E.yo)
+const listaCat = () => equipos.filter((x) => buscar(x) && (E.cat === 'Todas' || x.cat === E.cat)).sort((a, b) => a.n.localeCompare(b.n)).map((x) => `<div class="fila"><div><b>${esc(x.n)}</b><small>${x.cod} · ${x.cat}</small></div><aside>${et(x.est)}<button class="b v c" data-a="solicitar:${x.id}" ${x.est !== 'Disponible' ? 'disabled' : ''}>Solicitar</button></aside></div>`).join('') || '<p class="peq">Ningún equipo coincide.</p>'
+const listaInv = () => equipos.filter((x) => buscar(x) && (E.filtro === 'Todos' || x.est === E.filtro)).map((x) => `<div class="fila"><div><b>${esc(x.n)}</b><small>${x.cod} · ${x.cat}</small></div><aside>${et(x.est)}<button class="b o c" data-a="editar:${x.id}">Editar</button></aside></div>`).join('') || '<p class="peq">Ningún equipo coincide.</p>'
+const pantallas = {
+  login: () => `<div class="entrada"><h1>Sistema de Préstamos TI</h1><p>Elige con qué rol entrar. Los datos son de demostración.</p><button class="b" data-a="entrar:Colaborador">Entrar como Colaborador</button><button class="b" data-a="entrar:Administrador TI">Entrar como Administrador TI</button></div>`,
+  inicio: () => cab(E.yo, E.rol) + `<main><div class="kpis">${k(equipos.filter((x) => x.est === 'Disponible').length, 'Disponibles', 'ver')}${admin() ? k(prestamos.filter((p) => p.est === 'Pendiente').length, 'Pendientes', 'ama') + k(prestamos.filter(atraso).length, 'Con multa', 'roj') : k(mios().length, 'Mis préstamos', 'p') + k(mios().filter((p) => p.est === 'Pendiente').length, 'Pendientes', 'ama')}</div>${(admin() ? [['solicitudes', 'Solicitudes', 'Aprobar, rechazar y registrar devoluciones'], ['inventario', 'Inventario', 'Agregar y editar equipos']] : [['catalogo', 'Catálogo de equipos', 'Ver y solicitar equipos disponibles'], ['mis', 'Mis préstamos', 'Historial y estado de solicitudes']]).map(([p, t, s]) => `<button class="fila" data-a="ir:${p}"><div><b>${t}</b><small>${s}</small></div><span aria-hidden="true">›</span></button>`).join('')}</main>` + pie(),
+  catalogo: () => cab('Catálogo de equipos', 'Equipos disponibles para préstamo') + `<main><input type="search" data-i="buscaCat" value="${esc(E.q)}" placeholder="Buscar por nombre o código" aria-label="Buscar equipo">${chips(['Todas', 'Laptop', 'Proyector', 'Tablet', 'Periférico'], E.cat, 'cat')}<div id="lista" style="display:contents">${listaCat()}</div></main>` + pie(),
+  solicitud: () => cab('Nueva solicitud', 'Completa los datos del préstamo', 'catalogo') + `<main><div class="t"><b>${esc(E.eq.n)}</b><br><span class="peq">${E.eq.cod} · ${E.eq.cat}</span></div><form data-f="enviar" style="display:contents"><label>Motivo del préstamo<textarea name="motivo" rows="2" maxlength="120" required></textarea></label><div class="dos"><label>Salida<input type="date" name="s" min="${iso(dia(0))}" value="${iso(dia(0))}" required></label><label>Devolución<input type="date" name="d" min="${iso(dia(0))}" value="${iso(dia(PLAZO))}" required></label></div><p class="nota ver">Plazo por defecto: ${PLAZO} días. Puedes cambiar la fecha.</p><button class="b">Enviar solicitud</button></form></main>`,
+  mis: () => cab('Mis préstamos', 'Historial de solicitudes') + `<main>${chips(['Todos', 'Pendiente', 'Aprobado', 'Rechazado', 'Devuelto'], E.filtro, 'filtro')}${mios().filter((p) => E.filtro === 'Todos' || p.est === E.filtro).map((p) => `<button class="fila" data-a="detalle:${p.id}"><div><b>${esc(p.eq)}</b><small>Salida ${corta(p.s)} · Devolución ${corta(p.d)}</small></div>${et(p.est)}</button>`).join('') || '<p class="peq">No hay préstamos con ese estado.</p>'}</main>` + pie(),
+  detalle: () => { const p = E.pr; return cab('Detalle del préstamo', esc(p.eq), 'mis') + `<main><div class="t">${et(p.est)}</div><div class="t"><dl><div><dt>Solicitante</dt><dd>${esc(p.u)}</dd></div><div><dt>Motivo</dt><dd>${esc(p.motivo)}</dd></div><div><dt>Salida</dt><dd>${corta(p.s)}</dd></div><div><dt>Devolución</dt><dd>${corta(p.d)}</dd></div><div><dt>Duración</dt><dd>${difDias(p.s, p.d)} días</dd></div></dl></div><p class="nota nar">La devolución tardía genera una multa de S/ ${MULTA} por día.</p></main>` },
+  solicitudes: () => cab('Gestión de solicitudes', 'Panel de Administrador TI') + `<main><div class="kpis">${k(prestamos.filter((p) => p.est === 'Pendiente').length, 'Pendientes', 'ama')}${k(prestamos.filter((p) => p.est === 'Aprobado').length, 'Aprobadas', 'ver')}${k(prestamos.filter(atraso).length, 'Con multa', 'roj')}</div>${chips(['Todos', 'Pendiente', 'Aprobado', 'Rechazado', 'Devuelto'], E.filtro, 'filtro')}${prestamos.filter((p) => E.filtro === 'Todos' || p.est === E.filtro).sort((a, b) => b.s - a.s).map((p) => { const t = atraso(p); return `<div class="fila col"><div class="arr"><div><b>${esc(p.eq)}</b><small>${esc(p.u)} · ${esc(p.motivo)}<br>${corta(p.s)} al ${corta(p.d)}</small></div>${et(p.est)}</div>${t ? `<p class="nota roj"><b>Multa: S/ ${(t * MULTA).toFixed(2)}</b>${t} días × S/ ${MULTA.toFixed(2)}</p>` : ''}${p.multa ? `<p class="peq">Multa registrada: S/ ${p.multa.toFixed(2)}</p>` : ''}${p.est === 'Pendiente' ? `<div class="dos"><button class="b v c" data-a="aprobar:${p.id}">Aprobar</button><button class="b r c" data-a="rechazar:${p.id}">Rechazar</button></div>` : ''}${p.est === 'Aprobado' ? `<button class="b o c" data-a="devolver:${p.id}">Registrar devolución</button>` : ''}</div>` }).join('') || '<p class="peq">No hay solicitudes con ese estado.</p>'}</main>` + pie(),
+  inventario: () => cab('Inventario de equipos', 'Gestión de equipos TI') + `<main><input type="search" data-i="buscaInv" value="${esc(E.q)}" placeholder="Buscar equipo" aria-label="Buscar equipo">${chips(['Todos', 'Disponible', 'Prestado', 'Mantenimiento'], E.filtro, 'filtro')}<button class="b v" data-a="nuevo">Agregar equipo</button><div id="lista" style="display:contents">${listaInv()}</div></main>` + pie(),
+  editar: () => { const x = E.eq, op = (l, v) => l.map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join(''); return cab(x ? 'Editar equipo' : 'Nuevo equipo', x ? `${esc(x.n)} (${x.cod})` : 'Se agrega al inventario', 'inventario') + `<main><form data-f="guardar" style="display:contents"><label>Nombre del equipo<input name="n" maxlength="60" required value="${x ? esc(x.n) : ''}"></label><label>Categoría<select name="cat">${op(['Laptop', 'Proyector', 'Tablet', 'Periférico', 'Otro'], x?.cat)}</select></label><label>Estado<select name="est">${op(['Disponible', 'Prestado', 'Mantenimiento'], x?.est)}</select></label><button class="b">Guardar cambios</button></form>${x ? `<button class="b ro" data-a="eliminar" ${prestamos.some((p) => p.eqId === x.id && ['Pendiente', 'Aprobado'].includes(p.est)) ? 'disabled' : ''}>Eliminar equipo</button>` : ''}</main>` },
+}
+const pr = (id) => prestamos.find((p) => p.id == id), eq = (id) => equipos.find((x) => x.id == id)
+const acciones = {
+  entrar: (r) => { E.rol = r; E.yo = r === 'Colaborador' ? 'Carlos Mendoza' : 'Mesa de TI'; E.p = 'inicio'; contar({ control: 'btnIngresar', regla: 'Set(varUsuarioActual; LookUp(L_Usuarioss; Email = txtEmailLogin.Text …))\nNavigate(scrInicio; ScreenTransition.Fade)' }) },
+  salir: () => { E.p = 'login'; contar({ control: 'btnCerrarSesion', regla: 'Set(varUsuarioActual; Blank());;\nNavigate(scrLogin; ScreenTransition.Fade)' }) },
+  ir: (p) => { E.p = p; E.q = ''; E.filtro = 'Todos'; E.cat = 'Todas' },
+  cat: (c) => { E.cat = c; contar({ control: 'galEquiposCat', regla: 'Sort(Filter(Search(L_EquiposTI; txtBuscarCat.Text; "NombreEquipo"; "Title");\n  varFiltroCategoria = "Todas" || Categoria.Value = varFiltroCategoria);\n  NombreEquipo; SortOrder.Ascending)' }) },
+  filtro: (f) => { E.filtro = f },
+  buscaCat: (v) => { E.q = v; $('#lista').innerHTML = listaCat() },
+  buscaInv: (v) => { E.q = v; $('#lista').innerHTML = listaInv() },
+  solicitar: (id) => { E.eq = eq(id); E.p = 'solicitud'; contar({ control: 'btnSolicitarCat', regla: 'Set(varEquipoSeleccionado; ThisItem);;\nNavigate(scrRegistrarSolicitud; ScreenTransition.Cover)' }) },
+  detalle: (id) => { E.pr = pr(id); E.p = 'detalle' },
+  enviar: (f) => {
+    const s = deIso(f.get('s')), d = deIso(f.get('d')), m = f.get('motivo').trim()
+    if (!m) return avisar('Escribe el motivo del préstamo.')
+    if (d < s) return avisar('La devolución no puede ser antes de la salida.')
+    prestamos.push({ id: Date.now(), u: E.yo, eq: E.eq.n, eqId: E.eq.id, motivo: m, s, d, est: 'Pendiente' }); E.eq.est = 'Prestado'; E.p = 'mis'; E.filtro = 'Todos'; avisar('Solicitud enviada.')
+    contar({ control: 'btnEnviarSol', regla: 'Patch(L_Prestamos; Defaults(L_Prestamos);\n  {Usuario: …; Equipo: …; EstadoPrestamo: {Value: "Pendiente"}});;\nPatch(L_EquiposTI; varEquipoSeleccionado; {Estado: {Value: "Prestado"}})' })
+  },
+  aprobar: (id) => { pr(id).est = 'Aprobado'; avisar('Solicitud aprobada.'); contar({ control: 'btnAprobarAdmin', regla: 'Patch(L_Prestamos; ThisItem; {EstadoPrestamo: {Value: "Aprobado"}});;\nNotify("Solicitud aprobada"; NotificationType.Success)' }) },
+  rechazar: (id) => { const p = pr(id); p.est = 'Rechazado'; const x = eq(p.eqId); if (x) x.est = 'Disponible'; avisar('Solicitud rechazada. El equipo vuelve a estar disponible.'); contar({ control: 'btnRechazarAdmin', regla: 'Patch(L_Prestamos; ThisItem; {EstadoPrestamo: {Value: "Rechazado"}});;\nPatch(L_EquiposTI; LookUp(L_EquiposTI; ID = ThisItem.Equipo.Id);\n  {Estado: {Value: "Disponible"}})' }) },
+  devolver: (id) => { const p = pr(id); p.multa = atraso(p) * MULTA; p.est = 'Devuelto'; const x = eq(p.eqId); if (x) x.est = 'Disponible'; avisar(p.multa ? `Devuelto con multa de S/ ${p.multa.toFixed(2)}.` : 'Devuelto a tiempo.'); contar({ control: 'lblMultaAdmin', regla: '"Multa: S/ " & Text(\n  DateDiff(ThisItem.FechaDevolucionPrevista; Today(); Days) * 5; "#,##0.00")' }) },
+  nuevo: () => { E.eq = null; E.p = 'editar' }, editar: (id) => { E.eq = eq(id); E.p = 'editar' },
+  guardar: (f) => { const d = { n: f.get('n').trim(), cat: f.get('cat'), est: f.get('est') }; if (!d.n) return avisar('Escribe el nombre del equipo.'); if (E.eq) Object.assign(E.eq, d); else { const n = Math.max(0, ...equipos.map((x) => x.id)) + 1; equipos.push({ id: n, cod: 'TI-' + String(n).padStart(3, '0'), ...d }) } E.p = 'inventario'; E.q = ''; avisar('Equipo guardado.'); contar({ control: 'btnGuardarEdit', regla: 'Patch(L_EquiposTI; varEquipoEditar;\n  {NombreEquipo: txtNombreEdit.Text; Categoria: …; Estado: …});;\nRefresh(L_EquiposTI)' }) },
+  eliminar: () => { equipos.splice(equipos.indexOf(E.eq), 1); E.p = 'inventario'; avisar('Equipo eliminado.'); contar({ control: 'btnEliminarEdit', regla: 'Remove(L_EquiposTI; varEquipoEditar);;\nNavigate(scrInventarioEquiposAdmin; ScreenTransition.UnCover)' }) },
+}
+// Dentro del portafolio se abre ya con contenido; por separado, en el ingreso
+if (parent !== window) Object.assign(E, { rol: 'Colaborador', yo: 'Carlos Mendoza', p: 'catalogo' })
+montar(pantallas, acciones, E)
+</script></body></html>
