@@ -259,8 +259,9 @@ export default function Ruma() {
             : `Con el piso ${Math.abs(cm)} cm más ${cm > 0 ? 'arriba' : 'abajo'}, el volumen ${cambio > 0 ? 'sube' : 'baja'} ${num(Math.abs(cambio), 1)} m³ (${num((Math.abs(cambio) / propuesto) * 100, 1)} %).`}
         </p>
       </div>
-      <div className="formula ruma-registro">
-        <b>El registro que deja la macro</b>
+      <details className="formula ruma-registro">
+        <summary>Dato adicional: una macro para este cálculo</summary>
+        <p>Automaticé estos pasos con una macro en VB.NET. En dos rumas que ya estaban calculadas a mano, la diferencia fue menor de 3 %. Al terminar deja este registro:</p>
         <pre>{[
           `=== EJEMPLO : ${PUNTOS.length} puntos leidos`,
           ...m.fuera.map(({ punto: p, motivo }) => motivo === 'estación' ? `  excluido (estacion/referencia): ${p.n} ${p.cod}` : `  descartado (pico aislado): punto ${p.n} (${p.cod}) Z=${p.z.toFixed(3)}`),
@@ -269,7 +270,7 @@ export default function Ruma() {
           `  contorno: ${m.borde.length} vertices, area=${m.area.toFixed(2)}`,
           `  VOLUMEN = ${vol.toFixed(3)} m3`,
         ].join('\n')}</pre>
-      </div>
+      </details>
       <p className="aviso-datos">Ruma inventada para este portafolio. Las medidas y los modelos reales son de los clientes y no se publican.</p>
     </div>
   )

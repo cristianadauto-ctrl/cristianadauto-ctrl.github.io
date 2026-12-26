@@ -27,7 +27,7 @@ export default function Terminal() {
       case 'ayuda': case 'help':
         return 'quien     quién soy\nproyectos lista de proyectos\nruta      dónde y cuándo trabajé\ncontacto  cómo escribirme\ngithub    abre mi GitHub\nhora 18   cambia la hora del valle (0 a 24)\nhora      vuelve a la hora real\nlimpiar   borra la pantalla'
       case 'quien': case 'whoami':
-        return 'Cristian Adauto. Técnico en Plataformas y Servicios de TI, estudiante de Ingeniería de Sistemas. Huancayo, Perú.'
+        return 'Cristian Adauto Torpoco. Profesional técnico en Arquitectura de Plataformas y Servicios de TI, ingeniero de sistemas en formación. Huancayo, Perú.'
       case 'proyectos': case 'projects': case 'ls':
         return PROJECTS.map((p) => `${p.date}  ${p.title}`).join('\n')
       case 'ruta': case 'trayectoria':

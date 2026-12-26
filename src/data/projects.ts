@@ -73,14 +73,13 @@ export const PROJECTS: Project[] = [
       'Una ruma es un cerro de concentrado de zinc, plomo o cobre. Para saber cuánto mineral hay, se mide con topografía, se modela en Deswik.CAD y se calcula su volumen.',
     logros: [
       'Modelé las rumas de Chungar en 2025 y las de Carahuacra en 2026, y presenté el informe técnico de cada mina.',
-      'Automaticé el cálculo con una macro en VB.NET que lee los puntos del topógrafo, descarta los que no son mineral y entrega volumen, vistas y registro.',
-      'En dos rumas que ya estaban calculadas a mano, la macro dio una diferencia menor de 3 %.',
+      'Antes de modelar aparto los puntos que no son mineral: estaciones, paredes y picos aislados.',
     ],
-    tech: ['Deswik.CAD', 'VB.NET', 'Topografía', 'Excel'],
+    tech: ['Deswik.CAD', 'Topografía', 'Excel', 'VB.NET'],
     date: '2026-11',
     architecture: [
       { layer: 'Entrada', tech: 'Excel, TXT o CSV', role: 'Puntos del topógrafo con número, este, norte, cota y código' },
-      { layer: 'Limpieza', tech: 'Macro en VB.NET', role: 'Aparta estaciones, puntos de pared, cotas erradas y picos aislados, y anota el motivo' },
+      { layer: 'Limpieza', tech: 'VB.NET', role: 'Aparta estaciones, puntos de pared, cotas erradas y picos aislados, y anota el motivo' },
       { layer: 'Modelo', tech: 'Deswik.CAD', role: 'Triangula la superficie, dibuja la base y crea el sólido entre ambas' },
       { layer: 'Entrega', tech: 'CSV, imágenes y archivo de Deswik', role: 'Volumen y área por ruma, tres vistas y registro de cada paso' },
     ],

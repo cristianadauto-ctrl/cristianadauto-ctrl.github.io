@@ -24,7 +24,7 @@ export default function Pagina({ children }: { children: ReactNode }) {
       </header>
       <main id="contenido" tabIndex={-1}>{children}</main>
       <footer className="pie">
-        <p>Cristian Adauto, Huancayo, Perú.</p>
+        <p>Cristian Adauto Torpoco, Huancayo, Perú.</p>
         <nav aria-label="Enlaces">
           <Link to="/personal">Fuera del trabajo</Link>
           <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>

@@ -65,7 +65,7 @@ const HERRAMIENTAS = [
   ['Astro, Tailwind y Cloudflare', 'La página de GRUTEM'],
   ['MySQL', 'AgroConecta, QhatuPerú y Gestión de Tesis'],
   ['Power Apps, Power Automate y SharePoint', 'EcoSalud y Préstamos TI UPLA'],
-  ['Deswik.CAD y macros en VB.NET', 'Cubicación de rumas en Chungar y Carahuacra'],
+  ['Deswik.CAD', 'Cubicación de rumas en Chungar y Carahuacra'],
   ['Drones DJI, DroneDeploy, GNSS y QGIS', 'Fotogrametría en Namballe'],
   ['Redes, soporte y fibra óptica', 'Mi título técnico y los estudios de sitio para YOFC'],
 ]
@@ -76,7 +76,8 @@ export default function Home() {
     <Pagina>
       <section className="portada">
         <div className="portada-texto">
-          <h1>Cristian Adauto</h1>
+          <h1>Cristian Adauto <span>Torpoco</span></h1>
+          <p className="portada-titulo">Profesional técnico en Arquitectura de Plataformas y Servicios de Tecnologías de la Información. Ingeniero de sistemas en formación.</p>
           <p>
             Hice estudios de sitio para fibra óptica, medí rumas de mineral en las minas y volé drones para llevar electricidad al campo. Hoy hago software desde el Valle del Mantaro.
           </p>

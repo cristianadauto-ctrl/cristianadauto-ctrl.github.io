@@ -11,7 +11,7 @@ export const TRAYECTORIA: Etapa[] = [
   {
     fechas: 'Nov 2026', lugar: 'Mina Carahuacra, Yauli',
     titulo: 'Cadista', quien: 'Bureau Veritas Commodities Perú',
-    detalle: 'Cubiqué las rumas de zinc, plomo y cobre con una macro de Deswik y presenté el informe técnico.',
+    detalle: 'Cubiqué las rumas de zinc, plomo y cobre en Deswik y presenté el informe técnico.',
   },
   {
     fechas: 'Nov 2025', lugar: 'Mina Chungar, Pasco',

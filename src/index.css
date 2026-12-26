@@ -109,7 +109,10 @@ main:focus { outline: none; }
 .portada-texto { position: absolute; z-index: 2; left: var(--lado); top: clamp(28px, 7vh, 84px); max-width: 480px; pointer-events: none; }
 .portada-texto a { pointer-events: auto; }
 .portada h1 { font-size: clamp(3.4rem, 7.6vw, 7.2rem); font-stretch: 125%; font-weight: 820; line-height: .92; letter-spacing: -.035em; width: min-content; }
+.portada h1 span { display: block; margin-top: .22em; font-size: .36em; font-weight: 560; letter-spacing: -.01em; color: var(--tinta-2); }
 .portada-texto > p { margin-top: 26px; font-size: 1.15rem; max-width: min(40ch, 29vw); }
+.portada-texto > .portada-titulo { margin-top: 16px; font-size: 1rem; line-height: 1.45; color: var(--tinta-2); }
+.portada-texto > .portada-titulo + p { margin-top: 16px; }
 .portada-texto > .portada-clima { margin-top: 20px; min-height: 1.6em; font-size: 1rem; color: var(--tinta-2); }
 
 .relieve-marco { position: absolute; inset: 0; }
@@ -249,6 +252,8 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .ruma dd { font-size: 1.3rem; font-weight: 680; font-variant-numeric: tabular-nums; }
 .ruma dl > div:first-child dd { font-size: 2.3rem; line-height: 1.15; font-stretch: 88%; }
 .ruma-registro { min-height: 0; margin-top: 24px; background: var(--fondo); }
+.ruma-registro summary { cursor: pointer; font-weight: 600; }
+.ruma-registro p { margin-top: 10px; max-width: 62ch; }
 .ruma-registro pre { font-variant-ligatures: none; }
 .ruma-cambio { margin-top: 16px; min-height: 3.2em; color: var(--tinta-2); }
 
@@ -416,4 +421,15 @@ textarea { resize: vertical; }
   .vuelo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 48px; align-items: center; }
   .vuelo > :is(h4, .aviso-datos) { grid-column: 1 / -1; }
   .vuelo-controles { grid-template-columns: 1fr; }
+}
+
+/* Laptops con poca altura: la portada entra completa sin que el texto toque la nota */
+@media (min-width: 901px) and (max-height: 800px) {
+  .portada-texto { top: 22px; }
+  .portada h1 { font-size: min(7.6vw, 13.5vh); }
+  .portada-texto > p { margin-top: 14px; font-size: 1.05rem; }
+  .portada-texto > .portada-titulo { margin-top: 12px; font-size: .95rem; }
+  .portada-texto > .portada-titulo + p { margin-top: 12px; }
+  .portada-texto .acciones { margin-top: 18px; }
+  .portada-texto > .portada-clima { display: none; }
 }
